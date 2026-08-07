@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>মুহাম্মদ ব্রাদার্স — অনলাইন বুকশপ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f7f8f6;color:#18251e}
+header{background:#123d2b;color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:700}.nav a{color:#fff;text-decoration:none;margin-left:18px}
+.hero{padding:70px 6%;background:linear-gradient(135deg,#e4f1e9,#fff);text-align:center}
+.hero h1{font-size:42px;margin:0 0 12px}.hero p{font-size:18px;color:#52635a}
+.btn{display:inline-block;background:#176b48;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.container{max-width:1150px;margin:auto;padding:45px 20px}
+h2{text-align:center;margin-bottom:25px}.search{display:flex;gap:10px;margin:0 auto 25px;max-width:650px}
+.search input{flex:1;padding:13px;border:1px solid #ccd6d0;border-radius:8px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 3px 14px #00000012}
+.cover{height:220px;background:#e9eee9;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:50px}
+.card h3{margin:15px 0 6px}.price{font-weight:bold;color:#176b48;margin:8px 0 15px}
+.order{background:#fff;border-radius:12px;padding:25px;max-width:650px;margin:auto;box-shadow:0 3px 14px #00000012}
+.order input,.order textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd6d0;border-radius:7px;font-size:15px}
+footer{background:#123d2b;color:#fff;text-align:center;padding:25px;margin-top:20px}
+@media(max-width:650px){.nav{display:none}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">📚 মুহাম্মদ ব্রাদার্স</div>
+  <nav class="nav"><a href="#books">বই</a><a href="#order">অর্ডার</a><a href="#contact">যোগাযোগ</a></nav>
+</header>
+
+<section class="hero">
+  <h1>মুহাম্মদ ব্রাদার্স</h1>
+  <p>বইয়ের সহজ ও বিশ্বস্ত অনলাইন দোকান</p>
+  <a class="btn" href="#books">বই দেখুন</a>
+</section>
+
+<section class="container" id="books">
+  <h2>আমাদের বই</h2>
+  <div class="search"><input id="search" placeholder="বইয়ের নাম দিয়ে খুঁজুন..."></div>
+  <div class="grid" id="bookGrid"></div>
+</section>
+
+<section class="container" id="order">
+  <h2>বই অর্ডার করুন</h2>
+  <form class="order" onsubmit="submitOrder(event)">
+    <label>আপনার নাম</label>
+    <input id="name" required>
+    <label>মোবাইল নম্বর</label>
+    <input id="phone" required>
+    <label>যে বইটি চান</label>
+    <input id="book" required>
+    <label>ডেলিভারি ঠিকানা</label>
+    <textarea id="address" rows="4" required></textarea>
+    <button class="btn" type="submit">WhatsApp-এ অর্ডার করুন</button>
+    <p style="margin-top:14px;color:#52635a">WhatsApp নম্বর বেছে নিন:</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn" onclick="sendWhatsApp('8801969727286')">01969727286</button>
+      <button type="button" class="btn" onclick="sendWhatsApp('8801776438110')">01776438110</button>
+    </div>
+  </form>
+</section>
+
+<section class="container" id="contact">
+  <h2>যোগাযোগ</h2>
+  <p style="text-align:center">📞 মোবাইল: আপনার নম্বর এখানে দিন<br>📍 ঠিকানা: আপনার দোকানের ঠিকানা এখানে দিন</p>
+</section>
+
+<footer>© 2026 মুহাম্মদ ব্রাদার্স — সর্বস্বত্ব সংরক্ষিত</footer>
+
+<script>
+const books=[
+ {name:"মুসলমানের পতনে বিশ্ব কী হারালো",price:"৳ 580"},
+ {name:"ইসলামী বই — নমুনা ২",price:"৳ 300"},
+ {name:"শিক্ষামূলক বই — নমুনা ৩",price:"৳ 180"},
+ {name:"বাংলা সাহিত্য — নমুনা ৪",price:"৳ 220"}
+];
+function render(list){
+ document.getElementById("bookGrid").innerHTML=list.map(b=>`
+ <div class="card"><div class="cover">📖</div><h3>${b.name}</h3>
+ <div class="price">${b.price}</div><button class="btn" onclick="chooseBook('${b.name}')">অর্ডার করুন</button></div>`).join("");
+}
+function chooseBook(name){document.getElementById("book").value=name;location.hash="order";}
+function submitOrder(e){
+ e.preventDefault();
+ sendWhatsApp('8801969727286');
+}
+function sendWhatsApp(number){
+ const text=`মুহাম্মদ ব্রাদার্স-এ বই অর্ডার\\nবই: ${document.getElementById("book").value}\\nনাম: ${document.getElementById("name").value}\\nমোবাইল: ${document.getElementById("phone").value}\\nঠিকানা: ${document.getElementById("address").value}`;
+ window.open(`https://wa.me/${number}?text=${encodeURIComponent(text)}`,"_blank");
+}
+document.getElementById("search").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase(); render(books.filter(b=>b.name.toLowerCase().includes(q)));
+});
+render(books);
+</script>
+</body>
+</html>
